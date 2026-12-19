@@ -1,8 +1,8 @@
 class Grails < Formula
   desc "Web application framework for the Groovy language"
   homepage "https://grails.apache.org/"
-  url "https://github.com/apache/grails-core/releases/download/v8.0.0/apache-grails-8.0.0-bin.zip"
-  sha256 "9e8b67c62fe83b8777a6a8142aa86f59d5621fe13cfee7308a320583d50b8d03"
+  url "https://github.com/apache/grails-core/releases/download/v8.1.0/apache-grails-8.1.0-bin.zip"
+  sha256 "9e1a0008c020823862029273e7a543265a5ce50b1b81d52997b9d1fa4e5267f4"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class Grails < Formula
   end
 
   bottle do
-    manifest_sha256 "5ba1d270c7249edec17d8a21384f0405097b7fe5e1d108c67d110fadc6a70e4f"
-    sha256 cellar: :any_skip_relocation, all: "1a8d6d39b7687850f7e3f28b0b8805627249a4d2126cf2b46e10aa454459c651"
+    manifest_sha256 "7b675631412e4aa4fd34f2106e86d2555540dc97f740b6d98bfda6017a3cd4b3"
+    sha256 cellar: :any_skip_relocation, all: "0d5a2d4394fcedda080c6c01ad0febe416da88e572bba856215d03dd828b90f3"
   end
 
   depends_on "openjdk@21"
@@ -20,6 +20,8 @@ class Grails < Formula
   def java_version
     "21"
   end
+
+  allow_network_access! :test
 
   def install
     # Remove Windows files

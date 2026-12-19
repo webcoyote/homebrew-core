@@ -7,7 +7,7 @@ class Opencv < Formula
     "MIT",            # modules/gapi/src/3rdparty/vasot
     "OFL-1.1-no-RFN", # modules/imgproc/fonts/
   ]
-  revision 2
+  revision 5
   compatibility_version 3
 
   stable do
@@ -30,12 +30,12 @@ class Opencv < Formula
   end
 
   bottle do
-    manifest_sha256 "93f251d863a16ec4d6478e066c170ac0c897cd670c0a42774d265d4c24c38206"
-    sha256 arm64_golden_gate: "d27074cd375eceb5ade413a848cc723a01944b55667244459b86fe27ca8db63d"
-    sha256 arm64_tahoe:       "08e18f2bc2d4879f350dfa478ebf6b090d310e83d02c811701ce386652ef0d1d"
-    sha256 arm64_sequoia:     "939594cff6e59c3b3e7d86b131c4b150bfce0780be1451ef0d983c1462be0ef1"
-    sha256 arm64_linux:       "c6ebb17cb82388729c2fbc48b0c1d75068273606e72e329ea7c619224f2047fc"
-    sha256 x86_64_linux:      "2b42a02afa422ab1907af09e2f08090aeeb762fb743d9880053e52c02abccef3"
+    manifest_sha256 "69b95d2f405c7c72ce3cef2266953649f09b7f2bb4089916bb3bd538cddff81b"
+    sha256 arm64_golden_gate: "ab8f68f111aa41be9bcda6306989dcbf6989cd923d824cb0f4bb2bb7808a2bbc"
+    sha256 arm64_tahoe:       "a0355085ecdb61bf21f0369cbf0ce871a0769eced8d11f6b1e30ff23ce4c2d6c"
+    sha256 arm64_sequoia:     "44a7e1e1a06832690433d29f0506f42c4629ccbc3610ae9b0335f4f4c997594e"
+    sha256 arm64_linux:       "be2a40dbdb987cd89cbdcec538c263c1bc81e411653cba6ca0c61193b84d7ab3"
+    sha256 x86_64_linux:      "5ff391d9ee93b99328edd39d8c20a11ff6b004fca7c79c465200e999e9c98505"
   end
 
   head do

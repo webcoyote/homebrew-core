@@ -1,8 +1,8 @@
 class Hugo < Formula
   desc "Configurable static site generator"
   homepage "https://gohugo.io/"
-  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.172.0.tar.gz"
-  sha256 "5d9652e77caa7701f7dbe0595949d389f8c49e1a71680f83240f554f45fa0606"
+  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.172.4.tar.gz"
+  sha256 "c7ac8bb4cf818852e5fa9080c9d2d0baa64b58fa4dd8b1728094c1a83d6a79c8"
   license "Apache-2.0"
   head "https://github.com/gohugoio/hugo.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Hugo < Formula
   end
 
   bottle do
-    manifest_sha256 "71522d21add9fa8982082edeadb3dc67c19bef2c59600555598d3cebc8c3fae2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d400112c3d14215b90e2ffe95cf1c6da62abc9565ea21c4a71c215a8eafb335e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d400112c3d14215b90e2ffe95cf1c6da62abc9565ea21c4a71c215a8eafb335e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d400112c3d14215b90e2ffe95cf1c6da62abc9565ea21c4a71c215a8eafb335e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b15e46b4dbd7bf1e150ce1a52ece2770ec2ec73dc9f92794ccda138f252aead"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cf5ca28989dc2c35ab4b5e1f9c9a965af3f68d695002f13e2d8775512689526b"
+    manifest_sha256 "a84c9ffc86352c92a3aa4fc76f126eda3619eac367574481d36648ce93f23a01"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54e0aa71f30de4d8971f0ba81bb5f3fc9323e3233bbf5f7ab6bdcc17c3a0ccc2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2af0a2ada2b927376ebcb8ef086ac1dc6d457bf737724768272b14bec77428be"
   end
 
   depends_on "go" => :build

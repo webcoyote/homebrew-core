@@ -10,7 +10,7 @@ class Sip < Formula
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "26fd61c8173e2565b8ba68b68b99ec7ff63640201cc2a64c8ead2419a9fa9ac0"
+    manifest_sha256 "0b011ee15d14e2244f54de7b98ece05bb836e0dada549270672c6ec849e797c0"
     sha256 cellar: :any_skip_relocation, all: "9d26bdcf911405a0ee2ad0f5246b0f2c3535a8e3194e5d6d6ab5b7b6c32a0ccc"
   end
 
@@ -25,6 +25,8 @@ class Sip < Formula
     url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
     sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

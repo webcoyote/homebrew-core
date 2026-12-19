@@ -3,17 +3,17 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/32/b1/7b1808832cfa469e78692fa95bc0db35978295e68f7ed3d60b5bef589a9e/schemathesis-4.35.2.tar.gz"
-  sha256 "80c9db982f8fb52464b0f57db371970344dc748b36cd46bc2b55fda5bba0cc32"
+  url "https://files.pythonhosted.org/packages/ca/7f/5471321e584d6c64fb86cebc6fb3d1252d788bac3dba5dcecfadd3ae85f3/schemathesis-4.36.3.tar.gz"
+  sha256 "b8c1d93134c2e85393c40154038add6779a12a7732dd4cda8225fd42503fa7cb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "d803638cb75d0792874c460a3c08e55a9a88a07fd25c9a078854fd8dab368694"
-    sha256 cellar: :any, arm64_golden_gate: "e8ebc6b892bbb74baccbc2e04d1664d13ffd2aadfcc7727a523240a706a6fcf1"
-    sha256 cellar: :any, arm64_tahoe:       "93da9fec12da68d3b83d3f628a22941e2dc8d9d6d6c4cc17b307fdb9002bbb5b"
-    sha256 cellar: :any, arm64_sequoia:     "ae1dda5fd3741608db0871b3e51af5e8ae50b7238ec6c9b0a845d16ea940383d"
-    sha256 cellar: :any, arm64_linux:       "31323d9b0a9f8a5059e270f05fff1a4e93a9bc51d409cdda5ea4700180f73a49"
-    sha256 cellar: :any, x86_64_linux:      "209d59b212512d472f86bb14637b5636139cf52c6261429af5cdf2f9f28ba5aa"
+    manifest_sha256 "bf3a89b0bbf941d1eee336301c11924f31ae022fb6e17be8739394515d099e77"
+    sha256 cellar: :any, arm64_golden_gate: "cf9d70923e88945af51c25cf439ea011875a96f0c5b007ff098d3bdd86958391"
+    sha256 cellar: :any, arm64_tahoe:       "f5807d1fc48fc6e6c135c31afc5a57e7051b517378c0dc5d2c83380ae66e1d6c"
+    sha256 cellar: :any, arm64_sequoia:     "68e9c5d6279fe725044239b6ae041ea5eb98097e63a1d79dec77815bcd1e929c"
+    sha256 cellar: :any, arm64_linux:       "ec0c4348dc38a08a0434a7577c850ea155c6fa1f8d0229f6c8a1ed4280953c64"
+    sha256 cellar: :any, x86_64_linux:      "d9d5d964b4a656f6b337c9d3b8eaddfb98039026e169bbde66741fde670b724d"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
@@ -52,8 +52,8 @@ class Schemathesis < Formula
   end
 
   resource "hypothesis" do
-    url "https://files.pythonhosted.org/packages/82/96/9b41580e9ac2b38e10ba9c7cd2b5bc62423667672b498750e05a93273414/hypothesis-6.170.32.tar.gz"
-    sha256 "d1a9e293b25ccd08f72f32a56a778170c934203cdecf01509c83d821aad51394"
+    url "https://files.pythonhosted.org/packages/5d/5b/57425c671965a1f4e599be2d2df4dde47fcfb0b7cc957acb0ea42d49f69a/hypothesis-6.177.1.tar.gz"
+    sha256 "5f77c923efcdcf832dfd61a952261052a248fa82b7c32cf39b975841c3f8881b"
   end
 
   resource "hypothesis-graphql" do
@@ -62,8 +62,8 @@ class Schemathesis < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "iniconfig" do
@@ -72,13 +72,13 @@ class Schemathesis < Formula
   end
 
   resource "jsonschema-rs" do
-    url "https://files.pythonhosted.org/packages/2d/90/a3bef38feb8e0150aed9e79f18aa6884fe0fa8a723c89599818824e1e13c/jsonschema_rs-0.65.0.tar.gz"
-    sha256 "2e5857a74a8f898614b0748b638a8f9e6efb7469fa6c12760ba1f987ed7c7547"
+    url "https://files.pythonhosted.org/packages/ab/c3/134e904e36a1a42a7489282b32b75a70510057319480b2fa316abe4d87f3/jsonschema_rs-0.66.1.tar.gz"
+    sha256 "dfa36efeda37415c61e5dde5bfe070ab74c93b52f0b3459f6ee1804959773450"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -117,8 +117,8 @@ class Schemathesis < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -142,14 +142,16 @@ class Schemathesis < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "werkzeug" do
     url "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz"
     sha256 "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources without: "jsonschema-rs"

@@ -1,24 +1,26 @@
 class Forgejo < Formula
   desc "Self-hosted lightweight software forge"
   homepage "https://forgejo.org/"
-  url "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-src-17.0.2.tar.gz"
-  sha256 "5b08f6c24819aeb62b80f2f50f989cfcdfde0a8887f66438cbf32b556b1b6efb"
+  url "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.4/forgejo-src-17.0.4.tar.gz"
+  sha256 "b9161e550ac0e361e318f76381d98c53cc42a051e88d64a5a3e11be805eee78c"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
   bottle do
-    manifest_sha256 "196545339c0275bfa601652e276c9fe18b57363c3bb23b0bc7516285af0cc801"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "354dc0fa293e15a71dca25bfcb6d8fcbd4b5dbe26cecd214d3e4dc36d46b372a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "847a83896586d2a391e877b36fa659a9c6557f454891cc853dd3c3d2a3f68fa3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92626791cfefa2aa12200059559f56cf2e99c10d9d44625a9f516c0d4231a1dd"
-    sha256 cellar: :any,                 arm64_linux:       "83a70b053cb56633be7cffc6a829c0497fa0742afa1123d755a3ff85bc304389"
-    sha256 cellar: :any,                 x86_64_linux:      "2d475f7ff18ea5ed7b47b101b926623910925afeac2729d1f23b519fb45db49d"
+    manifest_sha256 "ac42ea83d4424ff8601f4d1b2e3bab61356a57f7799445b8d2d980f6877ded98"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7874dff18c9030f4f1b333281719860789f06fe4005b868b466b58a6d8aba61f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6abf78fbd71ac33b739e2f0838d11b3a91eac036224adf5af3bca81e91a3b6c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "84f5e0a2210ce9a24861a279c26dea8265928a3cbb9ddab5957e220c4fb657f2"
+    sha256 cellar: :any,                 arm64_linux:       "6a74946c0b1601b5f8b86f5817442f824f5a91da6391e31736c52d1ddba6b91a"
+    sha256 cellar: :any,                 x86_64_linux:      "d8c6bcab72164f39b282d579c6775ee9af3f431c2cb5461f48d55b8bc5fe8266"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
   uses_from_macos "sqlite"
+
+  allow_network_access! :test
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

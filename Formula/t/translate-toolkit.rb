@@ -3,18 +3,18 @@ class TranslateToolkit < Formula
 
   desc "Toolkit for localization engineers"
   homepage "https://toolkit.translatehouse.org/"
-  url "https://files.pythonhosted.org/packages/fb/5d/c22c2dda81552539b7fb1a5e66e081b0d9cc9478d2321fb7879c9e695fad/translate_toolkit-3.21.2.tar.gz"
-  sha256 "4f6f4cd3caac40559fd1d4dc22d71ce52e27e03bcf5094d77947a8c8e4109d30"
+  url "https://files.pythonhosted.org/packages/ef/34/f48bfcb89567add4e0edc7b3e4c1b58ef2b333d9944adc03936521263d2e/translate_toolkit-3.21.4.tar.gz"
+  sha256 "3f97897348063fccc9cad9491f0bfcec54e4b7dd1f78a5e90ee69ffdc22cadc9"
   license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e71c161f213c92154e47aed2dfc916b3a2d063aa957293d0a0ae3e31108aa219"
-    sha256 cellar: :any, arm64_golden_gate: "82dcc8d36d13ba1c013a429225f6cc65bb95d93244e9795f0e4f035386ecb234"
-    sha256 cellar: :any, arm64_tahoe:       "94c3c3d22c878e2690d8ef97fac71468496c56e5a820c5433c36bc84d9f927e8"
-    sha256 cellar: :any, arm64_sequoia:     "480917494007d17b900619b58bb1668e43e83e2d8661c797f49790d59b756ea1"
-    sha256 cellar: :any, arm64_linux:       "aec179b761a3b69d6014df2a31116ca87782afcbf470a2201bf935437ec677de"
-    sha256 cellar: :any, x86_64_linux:      "a45a82123239e12a6f86596fa1bce4532e905e9abfbe4de5337abb5a868a433e"
+    manifest_sha256 "c5f011abae9396020983b05850689da56ba5ed2128e10dd57629e0c546c3dfb7"
+    sha256 cellar: :any, arm64_golden_gate: "10d8ba50667277cd0913526566c37f2a2b3adabc9deb0516e7b88a7ca5995891"
+    sha256 cellar: :any, arm64_tahoe:       "0ad1314c1970169c1eb24927aacff95cc4cccbdba2ae0d8fe9c0f3bcf03392df"
+    sha256 cellar: :any, arm64_sequoia:     "053bb16b6723eb2bc5774997b98399da3e2867ff8751a49dd8c61d0c390f24c6"
+    sha256 cellar: :any, arm64_linux:       "a384f15317bf89086391543a5537c296535119af7341de5b6446f370523275d3"
+    sha256 cellar: :any, x86_64_linux:      "c2af99d6ce68a61f09b1484c66cf60b46bd3678abf205da4216bc2ab38c63e4a"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
@@ -32,6 +32,8 @@ class TranslateToolkit < Formula
     url "https://files.pythonhosted.org/packages/76/ce/3ea1a212af193525f26dfe40f419d67b734c52b43dd5214839c214dbefbe/unicode_segmentation_rs-1.0.1.tar.gz"
     sha256 "9bd38cbd89338b5d16f8a029c37d4d5743e1c2c91602a1df860bb5661b8e8a0b"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

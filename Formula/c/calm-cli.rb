@@ -1,17 +1,13 @@
 class CalmCli < Formula
   desc "CLI allows you to interact with the Common Architecture Language Model (CALM)"
   homepage "https://github.com/finos/architecture-as-code/tree/main/cli"
-  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.74.4.tgz"
-  sha256 "59c9e94965675cb716db20f964519f0feac751db64534714822efd8f14a78488"
+  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.76.0.tgz"
+  sha256 "25036c51d9ace738641501071ef409f6aca24cea394352b50722b394793274f8"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8375543014e1281684a83563000c58054596714d1002c6389dcba7e72e9ec7ae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c18f80bc2f042879421ae169581eb839ea02a63053479a718113d6d7023bf5c3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f4e5b37514c78b652d77a245775285103a66b22f1318262e3ef91651866ddf75"
+    manifest_sha256 "da36de8179a1c04b2fe900c4b67ba94b3d036b6f5e82817ab1172b5d8bbc7209"
+    sha256 cellar: :any_skip_relocation, all: "3fc0a6f945653eaa5887a1343531be164e855b29721850f58c9b34870895914d"
   end
 
   depends_on "node"

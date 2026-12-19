@@ -1,18 +1,18 @@
 class Polaris < Formula
   desc "Validation of best practices in your Kubernetes clusters"
   homepage "https://www.fairwinds.com/polaris"
-  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.7.tar.gz"
-  sha256 "86697d668f0f9ccbb5e7b8d14910b0d9b609cbfa98796b72b5caf9244e7f81cf"
+  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.9.tar.gz"
+  sha256 "63568e58cc5aff9dd8fc731f0b1f856454f3be03079dceaafa3a55d617db2f3e"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ba1110dd8794311c2a72bc0c93dfbb845f26f914bd14c851f6091e72f321e54a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6933d6ef32a40e293e5722ff52d2b0b59362fabf3982d80d0e33b5262ff3ac0e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa5406c8dc4c79adf9159a8d6732de3e23871e2d25ce99e9996979e507f1031a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b4ab3ed41f90925d6b568a27512780a3641da24116a9ce06b29e22d765b17ed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d0a0baf938e5ce9fe59bc9f7147753501c11c56803d845c3e6f764f6cadad2d4"
-    sha256 cellar: :any,                 x86_64_linux:      "180115537bf0b5a306dc5f311b443d578e70df6cadf86200590d573d6b2604d9"
+    manifest_sha256 "6dc493a51462b1183757dc159d3af7713fb63dc0a55a741b1320e76bc7bbbb72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1b6dab8647cb23fa18c72b8f24154f21eb44cfef737de661e063edc4cb25963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c5880a14bfa4eabd306daf832e24fabc31666c5b6594784b30d9f12bcf3aaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c25c84ff57d714f04a603c10e4c2335149aee1a8de265f86e4e5d33353996595"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b429159b7c2e98db7191c9379acb36580159e4b2f7269328d4fa88205d20518f"
+    sha256 cellar: :any,                 x86_64_linux:      "b60ca407c5e8a9b787ef2df39f9fefd488c3bd9a6182c4d36af9922c2a170e5d"
   end
 
   depends_on "go" => :build

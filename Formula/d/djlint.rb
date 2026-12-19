@@ -3,18 +3,18 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/64/ad/c12d6adc25204eb7e0a13b44525892d690e39a00e9ab0b15a20b9381e36c/djlint-1.54.5.tar.gz"
-  sha256 "64487151b0cf2b764f2711f9e7aebf05f6cbf98f63632c66a9ced874b3d77a4f"
+  url "https://files.pythonhosted.org/packages/9c/c3/db198b89171cf3065068ccadc9c9180e2d41f7f38ec1e15497ae827d1f60/djlint-1.54.9.tar.gz"
+  sha256 "6bad4d137a654c4aa1b7cfc9badb9dc040b7b1446475a550627b0905e4d3eed2"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d4f4ec48a247c0e7ace5645216b7ef55b50b667f4f1712a8acc0ef21d478c1b6"
-    sha256 cellar: :any, arm64_golden_gate: "020676dc7b395e0c89924cc72d655922e06f434fd8d05c36d1c3067dade00a04"
-    sha256 cellar: :any, arm64_tahoe:       "c192e5829b570e500ebc6552bcf4d5eb9285b1d584f164ddac37438e919f3bf5"
-    sha256 cellar: :any, arm64_sequoia:     "d2e6270fc785daba6b646180a680e0d3847f0293e1faa3f45f45f7856469f589"
-    sha256 cellar: :any, arm64_linux:       "326b878170e29218cfda83868c712eefdd84907efb32e3d77acba6ecc74ce90b"
-    sha256 cellar: :any, x86_64_linux:      "fe6d46a833ade4c2fb5629d3eb689d338d4ab93f64e7e0d46766163f9e66c218"
+    manifest_sha256 "32bbc4b3ae910bbeddb6feab350840b645602e9eec246bea32a413fb432a2b64"
+    sha256 cellar: :any, arm64_golden_gate: "ba7f25ee201f1c0b54eaf5541ca9842141bbe81fc6a5d3fb765778158cd5c481"
+    sha256 cellar: :any, arm64_tahoe:       "2e84593c78aa604360f27223efc13cda5b1d2684f5c2469ba8364de81a268e3e"
+    sha256 cellar: :any, arm64_sequoia:     "25c424ac61e12dec0a588766636e27475ac58bdeceb3663d5fcaed4ac36fa593"
+    sha256 cellar: :any, arm64_linux:       "3bab453ad1c0ed8ee0fecd303fc34324dd126c9d1ab750703b245ab744fb7a50"
+    sha256 cellar: :any, x86_64_linux:      "b5d7be5717e99468ac41fe3bf820909d3267613ae9c6180ef15b32ea7979b597"
   end
 
   depends_on "libyaml"
@@ -51,14 +51,16 @@ class Djlint < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
-    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

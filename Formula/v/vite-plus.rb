@@ -1,18 +1,18 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "badbb6809618cba01ae311a4cb89591e35d15dfe6fee01efbfff8cc3d1dec04d"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz"
+  sha256 "45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
   bottle do
-    manifest_sha256 "52886e1fb2b2012eddbeb6076dbdd24e139f3cc885dc5f49a2ccfad5cd52f520"
-    sha256 cellar: :any, arm64_golden_gate: "091ef5814dfefbac9de99ff0a96a50cc83c7f8ea1604619c889fb320371de51a"
-    sha256 cellar: :any, arm64_tahoe:       "123eff351bb0fb8822036aa7a2aae7d819ec0857444ed53fc29912225d9be383"
-    sha256 cellar: :any, arm64_sequoia:     "79ae8fb1b6556f05ecc263c21a4996a528fa15caa4330ab2fc5d60744df8c4ad"
-    sha256               arm64_linux:       "6e29d8b4a1824676ffd543d033f49c9391e018eff4446518da30cd8c758723f4"
-    sha256               x86_64_linux:      "314df4c0ce0e210cd40fde7e7a078448e605b78e7e7cdbad2c1178f454cdb432"
+    manifest_sha256 "e6d348be3f10de04297999cbf3f9cafff4662adc726d6a7e270cf5ead41575ff"
+    sha256 cellar: :any, arm64_golden_gate: "e95626480a917583914ca6fa93a2b716df6f5b69978f2c60519afb79204f6175"
+    sha256 cellar: :any, arm64_tahoe:       "448496c29b020746acafd8c22af80924e97fca4725f72662585d5aa20fcc8e51"
+    sha256 cellar: :any, arm64_sequoia:     "80f68a73aa5bdc4179111261fb278401be42d440489c3f7bd6885868dcb0e304"
+    sha256 cellar: :any, arm64_linux:       "1818352b1bfa765f7b0079536dc65e6c9ff989efd811aa8396a6b69e5e48eaca"
+    sha256 cellar: :any, x86_64_linux:      "1f6009d7130c0c8321603dc8d6e6f4481b2d50a4a77ce872bd9f1170f0d25233"
   end
 
   depends_on "cmake" => :build
@@ -25,8 +25,8 @@ class VitePlus < Formula
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
-    version "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
+        revision: "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
+    version "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
-    version "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
+        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "16c0f340aebd927b72d941b693e51dd6f5264f17"
-    version "16c0f340aebd927b72d941b693e51dd6f5264f17"
+        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
+    version "41c81c3d543446724507d60415b98d5bc137e8db"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -61,6 +61,10 @@ class VitePlus < Formula
       end
     end
   end
+
+  # FIXME: fspy build downloads prebuilds for oils-for-unix and uutils-coreutils
+  # https://github.com/voidzero-dev/vite-task/blob/main/crates/fspy/build.rs
+  allow_network_access! [:build, :test]
 
   def install
     resource("rolldown").stage buildpath/"rolldown"
@@ -91,8 +95,10 @@ class VitePlus < Formula
     system "just", "build"
     system "cargo", "install", *std_cargo_args(path: "crates/vp_global_cli")
 
+    # pnpm 12.23+ rejects the lockfile's `workspace:` override links in legacy deploy
+    # (ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED), so resolve the deployed dependencies afresh
     system "pnpm", "--filter=vite-plus", "deploy", "--prod", "--legacy", "--no-optional",
-           prefix/"node_modules/vite-plus"
+           "--config.lockfile=false", prefix/"node_modules/vite-plus"
     node_modules = prefix/"node_modules/vite-plus/node_modules"
     # Remove incompatible pre-built `bare-*` binaries. Recurse as `deploy --legacy` writes
     # both the legacy `<name>@<version>` and the current `@/<name>/<version>/<hash>` layouts

@@ -1,18 +1,18 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.8.tar.gz"
-  sha256 "253d963ad2a3faca734a0fdb83eaa4fcb56b904617f2da40a52a1b05123a03b2"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.10.tar.gz"
+  sha256 "c7c296e8fd4dea034a05faf1e6b745bf7fb3575558fdf8c76924e9113a8b7056"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    manifest_sha256 "fb4e967a64ced747795a8d96cc42eb319c7db31ed9089f56b956f8ebbeeaa32e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f52d3f4ff04929049bc258aa2a91feb580ccd8f53e38247410112ea515a1f5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e7ffd37e1ee2b5455614f294d1f448850996f26831f31759a6e789c1183011a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "695d58b7de72f1817f8967d4d5a3d821683af7f48615e295c3ccf0f1d1a504a5"
-    sha256 cellar: :any,                 arm64_linux:       "4f3e12620007957766dd63cc949f32732c761f96f608725e5f7f65325dd3ec04"
-    sha256 cellar: :any,                 x86_64_linux:      "441aff2384e6299440195a367b412d60bc29b7a4358c2f6d450d47f2e58c0569"
+    manifest_sha256 "2c07ec5fb93e0d0511975d0312eba210129b76beefa79af079aad37a8910eb94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bae6c973be9e92d37078cf70d79df82126c4f47c02aabc76a1d145a5d2cb0f1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de0b7b1bce31fc5eb8597f9e302fe0d203e033ec546e8a38339e3d76ff3a0ec2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a848c593100d48030b4946e9d6c74bdd053af6fd654cfdcefbddd2834ee4f60"
+    sha256 cellar: :any,                 arm64_linux:       "65ebf4fd9f2bd5a8f4af5cc13017fa7a359b16f721b0b24b8c78b247a97a5bef"
+    sha256 cellar: :any,                 x86_64_linux:      "6dbc6ae2031f477bf440368d8a1871dbfcb95ceec1206cada30c02a0a2eda963"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27

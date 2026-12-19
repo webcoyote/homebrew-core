@@ -2,16 +2,17 @@ class Gstreamer < Formula
   desc "Development framework for multimedia applications"
   homepage "https://gstreamer.freedesktop.org/"
   license all_of: ["LGPL-2.0-or-later", "LGPL-2.1-or-later", "MIT"]
+  revision 2
   compatibility_version 1
 
   stable do
-    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.9/gstreamer-1.28.9.tar.bz2"
-    sha256 "6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7"
+    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.10/gstreamer-1.28.10.tar.bz2"
+    sha256 "f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2"
 
     # When updating this resource, use the tag that matches the GStreamer version.
     resource "rs" do
-      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.9/gst-plugins-rs-gstreamer-1.28.9.tar.bz2"
-      sha256 "e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1"
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.10/gst-plugins-rs-gstreamer-1.28.10.tar.bz2"
+      sha256 "117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833"
 
       livecheck do
         formula :parent
@@ -25,12 +26,12 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "70821979d571ebc96a7a4d3433eca75893e0f32d6c4efd2263b5654763c7bcdc"
-    sha256 arm64_golden_gate: "496d3bb3aaa971637f9fc5d541e1c595b8c25453537dc9f125f5fe3281b499e6"
-    sha256 arm64_tahoe:       "a20f45ed31059eacd962fbbb1e5e28a195fe149a70115e51d3018fa58f197e79"
-    sha256 arm64_sequoia:     "1b23e3d429d32411476efe6fb0e69be45201e2a661eac5a0a3d3370a1937b7ae"
-    sha256 arm64_linux:       "1a92586fc41439d2ea22b56e34572ec38ffd9a0f6f8faaf1f0f0ae156c68967f"
-    sha256 x86_64_linux:      "735e4353792077b684c332348528baa8f4a87b5bd0e2db2303bd9910a9b83477"
+    manifest_sha256 "46bd7ef16da98821415dd74bfd9b6ca2fc1fca4877ef5ea0530df40e47d87c00"
+    sha256 arm64_golden_gate: "4a00671f98d3db9a0e6872e8743194049f70aa8feb251978022e9882bdafc2bd"
+    sha256 arm64_tahoe:       "f673bbab49e50915b5e73b6312ce163aa197116eb094b222a4cb3a174ef3a62b"
+    sha256 arm64_sequoia:     "31f487766db28e88917b076712d683bb9a5a23cefac0c8b2cf64d31fa07dec69"
+    sha256 arm64_linux:       "7c6c48aade56fb07a5eee603eee6dfc4bd9fd935c2bbd603effe3f1c5f7f89ab"
+    sha256 x86_64_linux:      "8a22b26dfe8e926e01e7f427c81a9797c9faa8e9a67e80d4a30aad1f2bb1f6cd"
   end
 
   head do
@@ -198,6 +199,7 @@ class Gstreamer < Formula
       -Dgst-plugins-bad:opencv=disabled
       -Dgst-plugins-bad:sctp=enabled
       -Dgst-plugins-bad:sctp-internal-usrsctp=disabled
+      -Dgst-plugins-bad:vulkan=disabled
       -Dgst-plugins-good:soup=enabled
       -Dgst-plugins-rs:closedcaption=enabled
       -Dgst-plugins-rs:dav1d=enabled

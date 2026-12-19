@@ -1,25 +1,26 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    manifest_sha256 "7a65cba483e9ac2c71b18eed61f6f9a6079a25a79a0773139e985c601ce0da6d"
-    sha256 cellar: :any, arm64_golden_gate: "cb4dd9f517f285a3a252ac9437ad2271d7eb5797cb7cdeff6adda5ef42450ef7"
-    sha256 cellar: :any, arm64_tahoe:       "651b991b8b83aeeae108a2efdc2a1289744807928659c95e470d463a697a3677"
-    sha256 cellar: :any, arm64_sequoia:     "7c6eec29eb6829b7d7e17740a36d02112113446a3f3379b0b78d9feadd66b80b"
-    sha256 cellar: :any, arm64_linux:       "1ec8824b4abd68f920fc30905b041bece2754504bb9ba73a12b50c6cdcb3466a"
-    sha256 cellar: :any, x86_64_linux:      "fbf395b76bc944268ca72e890a78d76955d2aaeed71d9019c11c15f930fe3ca0"
+    manifest_sha256 "d1532dc9bf9ea48fd0d127f7525a6f7017f3cb9ee7c2f2457e8989dfbfc73fd3"
+    sha256 cellar: :any, arm64_golden_gate: "f3618d84211ed75c4b46a2e76541a1162ec64a56d78beeb6e754792b66380c78"
+    sha256 cellar: :any, arm64_tahoe:       "c1ca0b206acfd8a104c3d18f5622f358fa4ad0d4531a6cd2e86b4d9a372005e7"
+    sha256 cellar: :any, arm64_sequoia:     "6dfb514d0d1e2226bad47c2c4e49ad03549bab0cc634e5c33d0590319324221c"
+    sha256 cellar: :any, arm64_linux:       "90dbafd59e9ff7a19c06975e8dd55565f100fda46b6c1430e3aa72056d2da878"
+    sha256 cellar: :any, x86_64_linux:      "21987c220ea3ab92fd5d58de6a830c77de717bb3c90ffde56da9018c1929aa37"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "protobuf"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks

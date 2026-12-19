@@ -6,7 +6,7 @@ class OpenapiDiff < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "76f866095b084ff13e57560d418e470a7a93d7dcdc2ee7be55acff0051c83715"
+    manifest_sha256 "9936c9b940a58d924e96121f46b32af68639445da40378d6f30c7eabed431b61"
     sha256 cellar: :any_skip_relocation, all: "d6c148ec0b46df02d99c8a8e87e98ebbef0ccb9d776b13c9d2752737b5da3ba6"
   end
 
@@ -23,10 +23,18 @@ class OpenapiDiff < Formula
     sha256 "07e872b876df5afdc1933c2eca9ee18262aeab941dc5222c0ae58363d9eec567"
   end
 
-  def install
-    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
+  deny_network_access!
 
-    system "mvn", "clean", "install", "-DskipTests"
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "dependency:go-offline"
+  end
+
+  def install
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "clean", "package", "-DskipTests"
     libexec.install "cli/target/openapi-diff-cli-#{version}-all.jar" => "openapi-diff-cli-all.jar"
     bin.write_jar_script libexec/"openapi-diff-cli-all.jar", "openapi-diff"
   end

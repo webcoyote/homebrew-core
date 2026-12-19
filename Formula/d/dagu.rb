@@ -1,19 +1,18 @@
 class Dagu < Formula
   desc "Lightweight and powerful workflow engine"
   homepage "https://dagu.sh"
-  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.28.1.tar.gz"
-  sha256 "af0d4342b484550e6a2d0a4fcc99dc4c0a15757575b71ef23d5d52189901de0e"
+  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.30.1.tar.gz"
+  sha256 "a213edf522c54572f9f79110f1d11cdcf8a5ba1d7f1e4b7347c6cde16605157b"
   license "GPL-3.0-only"
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "45a04045e89a3b3d9f3605ab67ead54c2c6ca4481daf1b51a7eb4807231f5b95"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ce18467fdd9e778eb411f7432364511c165fdf44d66e702b1ae7018ee806514"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf26639488c390ff54632867356f8dd615133c3af0fd635648a8391b53f74036"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78b4e4c3417b676baf443c17f93610480a5eab1d8ddd75d5e7808d0bdfd113b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aa317e8fc410f367b4a29a4bee8e3da3227c4cab548eb42d0c7e5a17aeb0352"
-    sha256 cellar: :any,                 x86_64_linux:      "c003f36f65748ad7ead855dd9fa3597ce5bfa8663096789cf26e4d838e2cb09a"
+    manifest_sha256 "f6d0e4467a4c80cceb7307b9cc99cf1bcb9dd21b6c17a5bb457fb0d753050bf3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "78cdd0a1eb64e8fc918e252fb03c0c37f86b986480f2def2eb55a3ffbcadf2bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf20fa64295abf0278524e73ec863ecd9e9aecf775a10ce6d12d78353c8b82a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64d4bb36b54691cb945672898c9eabd72a973adbb05d2ba104453b0c0bdc6088"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b232c978d51caa8d5bb97aaf543e78d2f067ea49b8131a8ca59d2ef37f49298"
+    sha256 cellar: :any,                 x86_64_linux:      "75bd454745fc49e399390fd79f629e78442cb8a8a8291d18cd181d12a0075ac4"
   end
 
   depends_on "go" => :build

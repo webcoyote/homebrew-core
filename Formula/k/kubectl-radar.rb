@@ -1,8 +1,8 @@
 class KubectlRadar < Formula
   desc "Missing open-source Kubernetes UI with a built-in MCP server for AI agents"
   homepage "https://radarhq.io"
-  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.23.1.tar.gz"
-  sha256 "cd87b8886b8fe41b708bfee9ff38def5d7cf694b61c2e5f5c44c0bc354747d39"
+  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.24.1.tar.gz"
+  sha256 "42f9f6b7218365f9909e1903f3724019963b914d84dbf37289b0219838a27de5"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class KubectlRadar < Formula
   end
 
   bottle do
-    manifest_sha256 "8664cf4b7c478d69ca836132fc450f01ab9dfdc7209e04848e739e90a685448f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c96210d912bdeeaed43c6f5c85f74147a3e217415c9d3a8b4b7d252018d909e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d15b74fb6ec3ea9909c98a546fd54865c0910cce7f5627220efae72f5b233215"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c5fc4257528e93017978eedc3bf733411d85082e5038e445d93233cfc42c8073"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "411b10e0c382b7435c4af6f7eb19f29ec773a2848c850a07fb087106694bed61"
-    sha256 cellar: :any,                 x86_64_linux:      "488df33e11e5b31d0a8ff68c29933044547046bf847f86bf6606d7137e883e0d"
+    manifest_sha256 "796cc61699a06e0adc39ef48e17734591b26d12ce75b16c00af9ac5d566f4408"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "461dd720313976dea9d0927dae5916c2259fb2f4aa8c8764b9c045d6df8ac00d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "693dd0063ea2dc7ace0ae0593f9ffb622822ed226f73103de055cd39c94438ab"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb1f285719a18fffed7545073d89367ac69ea4acd6945eac184d53609f6de624"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "956685f036eaa6ec230b12c2dab342e53e55ccd4cb92f025da40aa3d82dcbeea"
+    sha256 cellar: :any,                 x86_64_linux:      "ad2858fd369eca6b09191872b722d3b9d0025e4b2e60edc0c4f58ee2f4e3c130"
   end
 
   depends_on "go" => :build

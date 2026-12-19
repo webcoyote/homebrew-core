@@ -1,18 +1,18 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.25.tar.gz"
-  sha256 "20c205d1b39ee0947e459515da616dcd525992909c9f8dab02ecc385ec99089b"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.27.tar.gz"
+  sha256 "5ce4d6d9fb58dff70f5e320bab283ae4af83d33da4ba36602943544481c298ac"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1ca16f6ff5a00a952d1bf9c80e38ae33f7851333ee5909b64a8a0eab8a4497b2"
-    sha256 arm64_golden_gate: "02e8517c52a9908319bde7e746531cab8ab4ef96cae1803151968658df34eb75"
-    sha256 arm64_tahoe:       "ffd218487e0c7a337e59ae23e5afd5718d0a7140efd31277821a7e1c739d2a0d"
-    sha256 arm64_sequoia:     "d99e96e6c76866b318ecef4e2a6c884253b6f9dcd0497e4c5f441ac2f959e854"
-    sha256 arm64_linux:       "ba68aa7b29d44d5e7d8cc8ae259bc74907c1d2540889716966c79ffbfc9518e5"
-    sha256 x86_64_linux:      "4da45c8a1b47cd3506ca115b3c745ea03c4226a664db7283c7210eab46003256"
+    manifest_sha256 "fefbe85bafac999a04a28bc39eebb5996ba368d0629ff0f2683f14c0341475ca"
+    sha256 arm64_golden_gate: "b25b1630ade40af36dc6eb9351cb6f8592935e35becb22f959e40cd3f9c2a747"
+    sha256 arm64_tahoe:       "f8f077e4640b1d4949df6d7c2f32287114a0d0b18651718b5453aa7b087cf2a6"
+    sha256 arm64_sequoia:     "66137a6f22b0fe5a46f536778c87660902839f22829250638ea294bd1c8feaca"
+    sha256 arm64_linux:       "3079e1a6dd5ba0c25a5c6481b40d970a926be432ae73725ffe72914add47d5cc"
+    sha256 x86_64_linux:      "497ae07a47e0279412d65467f65d008f69b18a0b945b1d89ed26554f722af6fb"
   end
 
   depends_on "gradle"

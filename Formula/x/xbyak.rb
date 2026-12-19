@@ -1,8 +1,8 @@
 class Xbyak < Formula
   desc "C++ JIT assembler for x86 (IA32), x64 (AMD64, x86-64)"
   homepage "https://github.com/herumi/xbyak"
-  url "https://github.com/herumi/xbyak/archive/refs/tags/v7.46.tar.gz"
-  sha256 "70fe65d7ea3a15764d1dadd8a92e1c9a118bf760698f8dd5e1a7f20d5e0a1ec0"
+  url "https://github.com/herumi/xbyak/archive/refs/tags/v7.48.tar.gz"
+  sha256 "7588658cc4b61cefd9323ac2fb1bb4010206b6ecd38ef0b6bdac9ba3ecc67ad5"
   license "BSD-3-Clause"
   head "https://github.com/herumi/xbyak.git", branch: "master"
 
@@ -12,8 +12,8 @@ class Xbyak < Formula
   end
 
   bottle do
-    manifest_sha256 "49430358fbd5eea5d5d2ad890f6022b36df99455bf65f84841cf857b874e9048"
-    sha256 cellar: :any_skip_relocation, all: "db0219559411a3e2102b46631eecedd8190e53b974098e07790bb5a56f390c4d"
+    manifest_sha256 "4a7c78b15c9761dfa7b10fdc0760d33b9860f445e8c164cb9162ee133dfe31d0"
+    sha256 cellar: :any_skip_relocation, all: "9ba05210664f6d89463d12d4cc1f72cd7f14d77b8293b0b45e5bdbc6aa107369"
   end
 
   depends_on "cmake" => :build

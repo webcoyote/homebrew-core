@@ -1,8 +1,8 @@
 class Netdata < Formula
   desc "Diagnose infrastructure problems with metrics, visualizations & alarms"
   homepage "https://www.netdata.cloud/"
-  url "https://github.com/netdata/netdata/releases/download/v2.13.0/netdata-v2.13.0.tar.gz"
-  sha256 "510db7699c76c44f3d4bcebec854d5a29ecdc3cf3bfadfe78e27ee7ea87f8491"
+  url "https://github.com/netdata/netdata/releases/download/v2.13.1/netdata-v2.13.1.tar.gz"
+  sha256 "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -12,12 +12,12 @@ class Netdata < Formula
   end
 
   bottle do
-    manifest_sha256 "8ae82e7d7a49352080ca443f3a4cf12b280742f8072d4cf3cc8f9c7bbf90fc82"
-    sha256 arm64_golden_gate: "70482ff12f3fdc265d02179a29ac8cd3ffb38acb2ab1201d75e4039f35d55bc2"
-    sha256 arm64_tahoe:       "c6d0a89a0ad250ce86a8b9c2899ac4614cde060ec478538a4260fe794b543b2e"
-    sha256 arm64_sequoia:     "9d45fb9c9358ce9687b4421d5e43543e91d4b56ab9a53258172b8d5d2a343814"
-    sha256 arm64_linux:       "9a3c26546f92a620cf0b079c8ed327d7ebea4df64e00c6539c722a50f612e2e6"
-    sha256 x86_64_linux:      "d7a26318e1c2ba787d455606a87c5229951d8e883c4a21e549821f76a2ff981b"
+    manifest_sha256 "f56bbffb69e1483a3b39b1aa385d937b4f9e136c6a31dc553494c27d0c054021"
+    sha256 arm64_golden_gate: "332bea52d6b8a44c049eeb4c68df20e42a99f7f16d031057bf6646e83d236d1a"
+    sha256 arm64_tahoe:       "91c90dd07c2a8ef8b25a06fdb8a45c3c7135c989fe028250a548c0387e55eb93"
+    sha256 arm64_sequoia:     "735390f4afd0de4e72af49f2cbc21c2b48e69145cf0956265531b0195287ec21"
+    sha256 arm64_linux:       "23d6293c6941710dfdad67270497b0e9f9fad08104e481fd651ed718ff5a7cf6"
+    sha256 x86_64_linux:      "2e1bfc4bb6f731b23a9e5ada385d1358a1e080771fe02f1c572fd37310ae8feb"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +26,7 @@ class Netdata < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "abseil"
+  depends_on "brotli"
   depends_on "dlib"
   depends_on "json-c"
   depends_on "libuv"
@@ -42,7 +43,6 @@ class Netdata < Formula
   on_linux do
     depends_on "bison" => :build
     depends_on "flex" => :build
-    depends_on "brotli"
     depends_on "elfutils"
     depends_on "freeipmi"
     depends_on "libcap"
@@ -78,6 +78,10 @@ class Netdata < Formula
     # Issue ref: https://github.com/netdata/netdata/issues/20147
     inreplace "CMakeLists.txt", "netdata_bundle_dlib()", "find_package(dlib REQUIRED)"
     inreplace "packaging/cmake/Modules/NetdataDaemon.cmake", "netdata_add_dlib_to_target(netdata)", ""
+
+    # Skip the stock IP intelligence data that `deb` packages require but is not in the tarball
+    inreplace "packaging/cmake/Modules/NetdataTopologyIPIntel.cmake",
+              'elseif(NETDATA_PACKAGE_KIND MATCHES "^(deb|rpm)$")', "elseif(FALSE)"
 
     args = %w[
       -DNETDATA_PACKAGE_KIND=deb

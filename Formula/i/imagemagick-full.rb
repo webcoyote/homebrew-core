@@ -1,8 +1,8 @@
 class ImagemagickFull < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36.tar.xz"
-  sha256 "410cab5ed416329290e77cbd7833a76502671ea25a42d1cfe010f9067b27c2d6"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.tar.xz"
+  sha256 "5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038"
   license "ImageMagick"
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
 
@@ -13,12 +13,12 @@ class ImagemagickFull < Formula
   end
 
   bottle do
-    manifest_sha256 "803097fa77f83c5098eeb4fe25f2e03c00fd301276c62c27d7c679618d25b635"
-    sha256 arm64_golden_gate: "4d00557a2d2cc14395caa1e15b8fa0b05e985da0f7e916a5403bee85cc70bceb"
-    sha256 arm64_tahoe:       "314b767f4a4ba22c5ae30f78247831ce1aaa5240dc3ebd7d28e667b56fbb905b"
-    sha256 arm64_sequoia:     "e1ab4189e078510392d39af7d8ca3c9eaa369bd29d5fbf242ce098e06f0e8619"
-    sha256 arm64_linux:       "1ba81340fffef39150023199b72ff827598c1c8461e57700174a5365764ce4da"
-    sha256 x86_64_linux:      "de97edb4c4938ec6c78c80fd066800f541c3606b732b2a2bbba7c47bc93915d9"
+    manifest_sha256 "f9ef474f80e4e92bbb6afe12950a945c1c9b4fb119c03ee0a69931ebdab2651c"
+    sha256 arm64_golden_gate: "f4dd9940f7a596d8358c93736efe52835c0c24e78ebc8850608fc562527172f4"
+    sha256 arm64_tahoe:       "d67a1c8ec96883e843155098da6ef539e63b95c3b5539ce8505b7e4be569b8b5"
+    sha256 arm64_sequoia:     "ed07527760f586aff94e01e9ae95f3f707c0f13e9ad27ae354904ab29194b3ac"
+    sha256 arm64_linux:       "f66614f04efbb4d759968e270a0f41a701fe318a18a77c5c4c16d11520087a52"
+    sha256 x86_64_linux:      "8b284c400d472b32fa0e115aa12df798e33b6cd72376fef72352b7a02dcd7ca3"
   end
 
   keg_only :versioned_formula
@@ -45,6 +45,7 @@ class ImagemagickFull < Formula
   depends_on "openjpeg"
   depends_on "webp"
   depends_on "xz"
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"

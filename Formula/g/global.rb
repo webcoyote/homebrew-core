@@ -11,7 +11,7 @@ class Global < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "1f2cdce14175f0883f8659987542210767d95652bb8bc178d00501a6e94b3757"
+    manifest_sha256 "5f7f4080ede0eb5eea0f26cf7db718ab35a217cb64c68d54103372c04028f50a"
     sha256 arm64_golden_gate: "659d46ce7d1b8e3bd9c91a497af921cc6d0b9107f1038abbb399a254be4499cb"
     sha256 arm64_tahoe:       "a323d15234aa887ab706d85c97a18166ee7e6a9fba7052709234528e927a631f"
     sha256 arm64_sequoia:     "de5bb9af0b57a012e6d305a648d0e772b1f4daec89a5ba823497fab11bf420cd"
@@ -42,6 +42,8 @@ class Global < Formula
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
+
+  allow_network_access! :build
 
   def install
     system "sh", "reconf.sh" if build.head?

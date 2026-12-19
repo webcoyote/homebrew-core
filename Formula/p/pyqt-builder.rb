@@ -10,7 +10,7 @@ class PyqtBuilder < Formula
   head "https://github.com/Python-PyQt/PyQt-builder.git", branch: "main"
 
   bottle do
-    manifest_sha256 "415a1efee6cff96ba7a134c9a7ee802c62afae6c6e9e4987fd3768fc0b17f3f6"
+    manifest_sha256 "405fe2501068070b56ab908c685254493c2708da294bdee5bea412922736e199"
     sha256 cellar: :any_skip_relocation, all: "1a154e6a623e9b6dcc808c9e9e4440b9b79b9832be28145cd97d994dbbb3a1b4"
   end
 
@@ -30,6 +30,8 @@ class PyqtBuilder < Formula
     url "https://files.pythonhosted.org/packages/c9/16/50c3758ae06375796dde6c94592f1bdd80a1ca709f776a09fd763682280d/sip-6.17.2.tar.gz"
     sha256 "f9e3e765b662b1a93a57440efd3f99a4001bf1bfe282fc0e24566d8d6122de3c"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

@@ -1,8 +1,8 @@
 class Postgrest < Formula
   desc "Serves a fully RESTful API from any existing PostgreSQL database"
   homepage "https://github.com/PostgREST/postgrest"
-  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.7.tar.gz"
-  sha256 "592fa299711b0024de3201964b6965ed71db11ecad6e138b9ce741f15d90c188"
+  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.8.tar.gz"
+  sha256 "892403ed2f61cfa4bf457fcd0ad8ec399f5b89cdf18109ad6f9b092a2416053d"
   license "MIT"
   head "https://github.com/PostgREST/postgrest.git", branch: "main"
 
@@ -12,12 +12,13 @@ class Postgrest < Formula
   end
 
   bottle do
-    manifest_sha256 "e059c36a38f1c110965109df0005eff8309fdbd29230a306f46643b1ae2ae57e"
-    sha256 cellar: :any, arm64_golden_gate: "d9d4a5be017dc44fe7d34a3cea421a6650f9e34a9139d7f2a5317634e678914a"
-    sha256 cellar: :any, arm64_tahoe:       "c33d7a29bcdc9c3cf908c7bc7d6b6e86e3eaf8f20a54abc46fc71633ff818ce9"
-    sha256 cellar: :any, arm64_sequoia:     "d147e7c682764c27a9b676de693aaf3d4066103e5066ae8433ec545a063b00d7"
-    sha256 cellar: :any, arm64_linux:       "bc970ede173b15abb44b4f8cc6fdf559d8d5b6fbf3c4de01ee2e202648199cc9"
-    sha256 cellar: :any, x86_64_linux:      "55312811144b46913d6b4f2a424bce38f32af8f7936faaa30409a3780a1d3cc8"
+    rebuild 1
+    manifest_sha256 "5837a879fc96248ec1a59b52307014b12c93340f55bdeff34a33311221c017e5"
+    sha256 cellar: :any, arm64_golden_gate: "714e37c6a37c3ec9c8d95789b8d4f58a40511e8e285411116d344107759e06e7"
+    sha256 cellar: :any, arm64_tahoe:       "3ccf118fd4ebbf70b8df6248faf8e86e9ec0ee5e291f2502fb4f3f8c6c992eba"
+    sha256 cellar: :any, arm64_sequoia:     "0565364c410fc16f4f454230a7c892ba0fb169fbd2219b4650b435382d097d2e"
+    sha256 cellar: :any, arm64_linux:       "b11eb0843f505a6105040976201df795fb9b45c921a2be87215040a83eb0c2df"
+    sha256 cellar: :any, x86_64_linux:      "0e17c2e06acb43ef31fe8a38409b590f4bfb0a5f94790af1ea73209eec21094f"
   end
 
   depends_on "cabal-install" => :build
@@ -31,16 +32,15 @@ class Postgrest < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build with GHC >= 9.10
-    args = ["--allow-newer=base,fuzzyset:text"]
-    # Workaround for https://github.com/fimad/prometheus-haskell/issues/82
-    args << "--constraint=data-sketches<0.4"
-    # Workaround for newer crypton not working with memory
-    args << "--constraint=crypton<1.1"
+  deny_network_access!
 
+  def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--ignore-project", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do

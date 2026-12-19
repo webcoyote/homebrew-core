@@ -4,14 +4,15 @@ class Librime < Formula
   url "https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz"
   sha256 "5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c"
   license "BSD-3-Clause"
+  revision 2
 
   bottle do
-    manifest_sha256 "57b60a47306249dd1ec2a451c5afbee363e9731e6badcb33305307ab03e91bfb"
-    sha256 cellar: :any, arm64_golden_gate: "4b4a0ffc260c5d262b2e467556a85fdb8bd70aebd7865862f6a6f96aad346667"
-    sha256 cellar: :any, arm64_tahoe:       "d0dc75b125ffb218f319bf9afc706618a0de5c40b5a5073b44e6094288416c4a"
-    sha256 cellar: :any, arm64_sequoia:     "87424caed3e5d1fcfffaac1f4e018f954fe15027d8df68ca15331f7019b0a8e9"
-    sha256 cellar: :any, arm64_linux:       "e773489031d3eca745bb3bcfd2daa12267dd495d7e12a78b99c60e1082adf5ab"
-    sha256 cellar: :any, x86_64_linux:      "e5e35ddb7f335adccf207236ae356f501a6485d8fe281967c0ea48f2de0ae311"
+    manifest_sha256 "f726ea2cc5fd3172ef6ad586274f6ad5a6a5885eeb9e0b870b6351e718e7ae1d"
+    sha256 cellar: :any, arm64_golden_gate: "1a542cea43d6145714c99c0f6b24b121c79a648db33c56da4bf8c2e903f07b4c"
+    sha256 cellar: :any, arm64_tahoe:       "0ea617a3b4369ef2567b4eda731ead8100e11d25b36db4d7f8a02b50365b94f1"
+    sha256 cellar: :any, arm64_sequoia:     "3549a50438e8fc65b0e83e453202734758f532786565b746468f4760974f6863"
+    sha256 cellar: :any, arm64_linux:       "b55de1cd21c89932a795871fb495c7a0ad56f3f66b71a54048efee014f613313"
+    sha256 cellar: :any, x86_64_linux:      "823c59b4d19547f762711f1ce5aa70e57dbee395a2b7f26e8edeea9039254fd1"
   end
 
   depends_on "boost" => :build

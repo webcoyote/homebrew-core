@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/41/b8/697fb170e94108d99c3e6c05e9fc17c357626119bd93e38e41ec4d70c9db/mycli-2.33.0.tar.gz"
-  sha256 "a34403e419cd1860f1298450173b50019c395273caa73173f5580526bd7af6f4"
+  url "https://files.pythonhosted.org/packages/d8/43/c0633cb8a51f55ffed152313b34fedeb49428fe86a80572f50929adf7178/mycli-2.33.2.tar.gz"
+  sha256 "3cd01a3374d0e1e48f683d831ce473a1dbecca81f7c874a995a1a380ae59de16"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "405b4d57a8aba97627bdac69366703b17eef7744157e6c7f6df4366abfe43f6b"
-    sha256 cellar: :any, arm64_golden_gate: "52b86f1775089140e7e285498636e9a7c051044d856c9143be0fb6117187bb2e"
-    sha256 cellar: :any, arm64_tahoe:       "59a18a4fc4cfc06b36cb06340df910b32ee132a127e26ce3b343a8cc831e6148"
-    sha256 cellar: :any, arm64_sequoia:     "e63053f5af2da6486280fc78adebc717b921ad95b198130dd9a095549d8b019a"
-    sha256 cellar: :any, arm64_linux:       "0ac9ad875e18c749b11fe85940d6af0388460c8086a85c4765fc8c86cf682954"
-    sha256 cellar: :any, x86_64_linux:      "84cf1fe549e701063c00ae35f6f31c323f255a1613606afd6f7aeee478650a85"
+    manifest_sha256 "7428b54f7f999a30d07c3ed4b5ce05b6508aaef7d3bd9d5453d7ef21dfeb36c0"
+    sha256 cellar: :any, arm64_golden_gate: "fe1f8ae550bf9741bce17e66b1ee248e13b3f85532ba658cd8887c292b45e3b3"
+    sha256 cellar: :any, arm64_tahoe:       "d77c498accaea2066f2f6d33f9394d98e964dd986a81aa7330f4ed5d4705fb82"
+    sha256 cellar: :any, arm64_sequoia:     "2cdc3e17c52e7160676fdc155ea567354643c6f358b7e293aef45fc9e227bad8"
+    sha256 cellar: :any, arm64_linux:       "d7f3237f98f6daad137c75112563b72b9dacc4065d50cd8d34ab63316da14ad8"
+    sha256 cellar: :any, x86_64_linux:      "097a1085e77b67f87e3141b9f89fd03a77f7060601aa460d0cce70a2bd3b4f2f"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -52,8 +52,8 @@ class Mycli < Formula
   end
 
   resource "cli-helpers" do
-    url "https://files.pythonhosted.org/packages/6b/23/9906aa34a809c5a4c3c57c7c1eadcf3b71405dd0ac50f1b45b6aaa894c4b/cli_helpers-2.15.6.tar.gz"
-    sha256 "5b2c4c07601cb2e4289cfd83cc1e1ab0cbfce4e7aa1f2aafc7a53823f5554bbb"
+    url "https://files.pythonhosted.org/packages/6c/3e/06f818e286f5b7f5804fa52aeb2979b99b6cac87f1297453f73ab49d4e65/cli_helpers-2.15.7.tar.gz"
+    sha256 "bd86ef652b370c5b994f5c037f7bb69d96f1115cdb4e951e9290d67b8b203ff7"
   end
 
   resource "click" do
@@ -87,18 +87,18 @@ class Mycli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/05/38/48d4836fd8711f0ab56f33a4018dcd1a3bea4ba783780c8750f4c2ecbd62/httpcore2-2.18.0.tar.gz"
-    sha256 "b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/4b/4d/9ed9d75337432185bb42e00b615ad6054db6a9e09157533cce0cc71ce824/httpx2-2.18.0.tar.gz"
-    sha256 "a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -162,13 +162,13 @@ class Mycli < Formula
   end
 
   resource "narwhals" do
-    url "https://files.pythonhosted.org/packages/21/bd/32c2662552830d075410d310abde00955c1ade094f51e01ad250e15bc42f/narwhals-2.30.0.tar.gz"
-    sha256 "ccd50c05e38f94ced64b2b0835c606d91f28d08b186dbec35e0a43a11a091dd5"
+    url "https://files.pythonhosted.org/packages/bd/9c/99e9985bc677f8ec846638c3ba2bc359ffa26f73bf5e598168b5dcfcd39d/narwhals-2.31.0.tar.gz"
+    sha256 "f41ade477d3e252841b2dc89b6085933f598560859fc32413f8b0dab636a8aec"
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/42/9e/ac0fb106ab2f026b93b93b562994e74b98a5bc033314206d19a92d0ba84d/openai-3.65.0.tar.gz"
-    sha256 "aa1549ac5fca834d2dce3d03974d11d4592b683dc458fb7a122806cc0d466144"
+    url "https://files.pythonhosted.org/packages/a8/77/d50158769fc3c645b55c50c9eb9d35e958b3fe13f1869ccf5144dcc5ad86/openai-3.68.0.tar.gz"
+    sha256 "a04a68c6806814da43fef48d889533437f7407b0ac676444447604b6032e006a"
   end
 
   resource "packaging" do
@@ -277,8 +277,8 @@ class Mycli < Formula
   end
 
   resource "sqlite-utils" do
-    url "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz"
-    sha256 "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
+    url "https://files.pythonhosted.org/packages/ee/8b/0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce/sqlite_utils-4.3.tar.gz"
+    sha256 "2a53f1d7942c5cc7d8cc4d1cc75007d348c9741e3f86aee757f2bc095c97c92c"
   end
 
   resource "sqlparse" do
@@ -292,8 +292,8 @@ class Mycli < Formula
   end
 
   resource "termcolor" do
-    url "https://files.pythonhosted.org/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz"
-    sha256 "348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5"
+    url "https://files.pythonhosted.org/packages/ec/5c/8e81131dd555c64be29dd764533d6ad6ea716416f0c8818bf11d2ab87516/termcolor-3.4.0.tar.gz"
+    sha256 "06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5"
   end
 
   resource "truststore" do

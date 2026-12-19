@@ -6,8 +6,8 @@ class Grpc < Formula
   head "https://github.com/grpc/grpc.git", branch: "master"
 
   stable do
-    url "https://github.com/grpc/grpc/archive/refs/tags/v1.86.0.tar.gz"
-    sha256 "03d350c8823a82a01612032a564a98d98bf20755d66dbc23107a853c5517cf32"
+    url "https://github.com/grpc/grpc/archive/refs/tags/v1.86.1.tar.gz"
+    sha256 "b53ea98ecd8f5faeb0243aa51e9890ebe2e3350c7c1fbb32b5704cea08d95f29"
 
     resource "grpc-proto" do
       url "https://github.com/grpc/grpc-proto/archive/dd549fc4ed04b60b0fdd3866b82ef0a7c87c6e4f.tar.gz"
@@ -35,12 +35,12 @@ class Grpc < Formula
   end
 
   bottle do
-    manifest_sha256 "b77b7c843913c6cd94c02debac9c3bda492e2a199b2a1a1497066b32b0a09a20"
-    sha256 cellar: :any, arm64_golden_gate: "58f56d42f4771523e3a3be38b91a26493c93a765ca07fac4baaeaad90ade773c"
-    sha256 cellar: :any, arm64_tahoe:       "99b01bb228befd6206a54816dda6f44df2aa5e025b2a5f15657a3c5fed82aab0"
-    sha256 cellar: :any, arm64_sequoia:     "0369d4043ffc3e58fe6e596649c10063dd8564376c5d0c2bea8f0faf423e4f18"
-    sha256               arm64_linux:       "e6aeecbe4904c099b9591d71b274f8693e348d114ade55a6b19a84b373128116"
-    sha256               x86_64_linux:      "219924a0b210397f0c370f9d84ad95db0fd5ea7e2aad72efbcc9628e38a1d400"
+    manifest_sha256 "b3d976dba3da15decab7bcbac9cc6a3708731884e4074c5165306ff92118ed19"
+    sha256 cellar: :any, arm64_golden_gate: "ffca07d69a07e6d71864145527fa21a909bf7bccf74900302ede0e958f741bac"
+    sha256 cellar: :any, arm64_tahoe:       "27a76b93cacf604cf0fe3af7d1050463f0e2947dc7c78653da29e65266567188"
+    sha256 cellar: :any, arm64_sequoia:     "75ecef8191fedbfac4bca89f7b5850556e445649b899aa71d258af251a80dcf5"
+    sha256               arm64_linux:       "8be1e1350a3f79a52165680d98c3aae7e39ccbdedd46921225c6c34671632877"
+    sha256               x86_64_linux:      "2c5afdfd66c9776423a60e84729bcc3f3b8a1b43aee91b86f92a54fdaded721b"
   end
 
   depends_on "cmake" => :build

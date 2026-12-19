@@ -1,21 +1,23 @@
 class Neonctl < Formula
   desc "Neon CLI tool"
   homepage "https://neon.com/docs/cli"
-  url "https://registry.npmjs.org/neonctl/-/neonctl-9.15.3.tgz"
-  sha256 "357391ddd79ae6d65bdcb301ebefc27d69057991effa17ead50eaaf8f24881f6"
+  url "https://registry.npmjs.org/neonctl/-/neonctl-9.19.3.tgz"
+  sha256 "802c60dbaa0635d2f3fec6b595a8c1df636a4354443e7d584e5cdffb8d3cbac6"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "18dafe67f93861bfc4dab69a530f5d004ce1913d2fe7eea84bba13d7c13cd549"
-    sha256 cellar: :any,                 arm64_golden_gate: "85f9ab27d22c177b8cd0ddfb97b7cf34f9d136742c28eba730f4eea0b6bafe12"
-    sha256 cellar: :any,                 arm64_tahoe:       "85f9ab27d22c177b8cd0ddfb97b7cf34f9d136742c28eba730f4eea0b6bafe12"
-    sha256 cellar: :any,                 arm64_sequoia:     "85f9ab27d22c177b8cd0ddfb97b7cf34f9d136742c28eba730f4eea0b6bafe12"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b3044a0b3453495c89c37b3f6b330f581bbfddfac969c725e9b0748e01d58ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "98313f8d26734d095be63d09aff16681d82011ec8da9678089204238df1e8621"
+    manifest_sha256 "635749eb45a1fa7dc7fc3059d9455154757dfd5242d7d6942ebc08951f31ce4d"
+    sha256 cellar: :any,                 arm64_golden_gate: "b5970933b26b461dd2f1f73a91730c80623a954bc45a2ea9cb40c012a91ff2fa"
+    sha256 cellar: :any,                 arm64_tahoe:       "b5970933b26b461dd2f1f73a91730c80623a954bc45a2ea9cb40c012a91ff2fa"
+    sha256 cellar: :any,                 arm64_sequoia:     "b5970933b26b461dd2f1f73a91730c80623a954bc45a2ea9cb40c012a91ff2fa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0f25dc26f82c8cf270c0d69d299dd3bfadf011aebe9f3c69954a0598f1ae3546"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a954eaa2bb9c7adf5c132478d546832b61d4ff6cf94640ca8f4c5f1bdc6cb921"
   end
 
   depends_on "esbuild" # replaces the bundled copy
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

@@ -3,20 +3,20 @@ class LanggraphCli < Formula
 
   desc "Command-line interface for deploying apps to the LangGraph platform"
   homepage "https://www.github.com/langchain-ai/langgraph"
-  url "https://files.pythonhosted.org/packages/16/30/6674fdb6f03731a7f5c4a90e14ba97daa3de2c255e67cd333d805679ff4f/langgraph_cli-0.5.0.tar.gz"
-  sha256 "5d68543a3c473b0709b5ed818c31b1481386e2c4bfc7f176b84adbf7878898cc"
+  url "https://files.pythonhosted.org/packages/7b/f1/85f8ca930dd6e74a92407f0c9bafa2938df74fad04c1da2ac9a89289fa0a/langgraph_cli-0.5.2.tar.gz"
+  sha256 "eac348395da6ea7a9055e906eb0874cd547859930634b4b03795472a1257be34"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4a602895dfa077f9a777317a9e8b7128f553f113b05f0eded3d26aabd5dd63c7"
-    sha256 cellar: :any, arm64_golden_gate: "e3034e1982b67fb7a1d643e4ff6ebd2eebce6c88191a5d2423c57b9fda3400d4"
-    sha256 cellar: :any, arm64_tahoe:       "7451cbf86c083496ac1c7675fe1c8c3ca9817aa4ed29cab69991df0c126c51b6"
-    sha256 cellar: :any, arm64_sequoia:     "bb514ea7a39285ea9bdee646ae40ca194be300bbe09242eaae5243c59447f0c3"
-    sha256 cellar: :any, arm64_linux:       "06ba6ec2f87fd27eb8b14c5d76d2954c72b6a47428e28ffd5103ee82a454c7d2"
-    sha256 cellar: :any, x86_64_linux:      "7bc4d5c107b4ff875f8549d9e67f913ccfe6523f3e12fbf4c4c27e971d514432"
+    manifest_sha256 "7df347d8d19e93a1f8a6b57e31fdd1211d660b7f4c18722770d480695d6d56f2"
+    sha256 cellar: :any, arm64_golden_gate: "553df66bf19d92f3b42bca3276d71256b036442e6c989db7825111a3adc83e50"
+    sha256 cellar: :any, arm64_tahoe:       "0484d26200b9c31ff3358de84d5e83a7e8c217d0e6fd9d54f0b0fa095260be3a"
+    sha256 cellar: :any, arm64_sequoia:     "68a8423c74ec600d7d948f8f6c403c9c31a6a39b8b1441a9e5966cc3984e449a"
+    sha256 cellar: :any, arm64_linux:       "e0164e9862a84ad25c685612dcb6d2161074c86c8127fcc3855bc8a0dbcd99ef"
+    sha256 cellar: :any, x86_64_linux:      "a3bddb21a4f11e68f450b975b46b9ae389e111303cac1acdda07c9b1a2bb55d5"
   end
 
-  depends_on "rust" => :build # for orjson
+  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
@@ -72,13 +72,13 @@ class LanggraphCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonpatch" do
-    url "https://files.pythonhosted.org/packages/9c/b5/0236966b8a3d5b9bf147ea81932c0cd59358a77497bdb95d137e5ee3f080/jsonpatch-1.48.tar.gz"
-    sha256 "81e9a03754137a1201d9b534ddd599cc0eb5983fe941bce238dc8a76e442bb94"
+    url "https://files.pythonhosted.org/packages/39/ae/1d5af7d1a2ba1a9be989cada1bcf7789f5ddb7689899861c57518964e474/jsonpatch-1.49.tar.gz"
+    sha256 "6cda5c2a85f8be92056a05122e57aedfe5e7580ff9e0c62624071cd5f45465cb"
   end
 
   resource "jsonpointer" do
@@ -87,8 +87,8 @@ class LanggraphCli < Formula
   end
 
   resource "langchain-core" do
-    url "https://files.pythonhosted.org/packages/4e/fb/2dcac350b7613ddb3f48ab1b7078d5de1ab89380d87a34ec9ccb43e26328/langchain_core-1.9.2.tar.gz"
-    sha256 "52d852ce8265d81841e1daf577a641fd39a622f681035f22ce15c76997f17064"
+    url "https://files.pythonhosted.org/packages/d9/4b/bf36b942e66edc5431fca80d1530a57957fff819d6c3494fce8373d52493/langchain_core-1.9.5.tar.gz"
+    sha256 "85b500f1b685dcd2999b4a34e5764d46f2bcd51c8c1266e1157f61dc8169b7a2"
   end
 
   resource "langchain-protocol" do
@@ -97,18 +97,18 @@ class LanggraphCli < Formula
   end
 
   resource "langgraph-sdk" do
-    url "https://files.pythonhosted.org/packages/28/4d/d26d0393fa9a305199ebc4fbc2550b9b5b4fd33603bd8bd149ad6b84616f/langgraph_sdk-0.4.14.tar.gz"
-    sha256 "13eb1fee92504d87c1f0f43c8e213e7ba0a46bd23a07e3198e413d48efac5833"
+    url "https://files.pythonhosted.org/packages/de/c9/a42b8875312dc2a694aea5a774f79d0f06b4d5753b2392dc72e4070233d3/langgraph_sdk-0.4.17.tar.gz"
+    sha256 "aab5b3e41c06c98f3d5e226506f7acb8605e88386c1c5289e57c51e5d425d4fa"
   end
 
   resource "langsmith" do
-    url "https://files.pythonhosted.org/packages/0c/5d/3adedec3b57b85bdaeec0a0e0733e3da8a89862e842b059e0e56c2a8b9fc/langsmith-0.16.9.tar.gz"
-    sha256 "b6ad9fc5a779f53fcdaea525822f533a4f146f00e2749abf52074a6dd78d63fb"
+    url "https://files.pythonhosted.org/packages/62/98/cfce2a047626e7d3425d01df5e78c6d0edb55153d2b4dcd2ff360079956b/langsmith-0.16.12.tar.gz"
+    sha256 "b65956df0c2719847422cc2fbc786b21c231d4d5f98d0c8ed543d0a087c87bb9"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "packaging" do
@@ -127,8 +127,8 @@ class LanggraphCli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -157,8 +157,8 @@ class LanggraphCli < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uuid-utils" do
@@ -180,6 +180,8 @@ class LanggraphCli < Formula
     url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
+
+  allow_network_access! :build
 
   def install
     ENV["XXHASH_LINK_SO"] = "1"

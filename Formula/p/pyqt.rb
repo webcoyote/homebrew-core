@@ -7,7 +7,7 @@ class Pyqt < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "a1628345ecee97b373a0cc8491928342958066cc34b4015dd3a45919c31e6474"
+    manifest_sha256 "33482dc6e509d533dd8a5c7b06f924b2d5fa63ef21a1c50204fbf3a2cf154531"
     sha256 cellar: :any, arm64_golden_gate: "ebbaf635f04ee0d982073b74ff93df0ec66c70c2609226b2bdf93f99a0c5b474"
     sha256 cellar: :any, arm64_tahoe:       "26c1908f1bbc5e0cb6aa641cead0e037ee011a6cd0836714548457a41bb6a8ba"
     sha256 cellar: :any, arm64_sequoia:     "206b7eb0aebd7ce610639f90ead792a61eafe5cbaeef2dd88edba3aa52a4ef5d"
@@ -16,6 +16,7 @@ class Pyqt < Formula
   end
 
   depends_on "pyqt-builder" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
   depends_on "qt3d"
   depends_on "qtbase"
@@ -82,6 +83,8 @@ class Pyqt < Formula
     sha256 "7e8b228d2f35806b50135b8fdc7572f3deea09263d2fe878d2fcae8c47c30f72"
   end
 
+  deny_network_access!
+
   def webengine_supported?
     on_sonoma :or_newer do
       return true
@@ -106,7 +109,7 @@ class Pyqt < Formula
     system sip_install, *args
 
     resource("pyqt6-sip").stage do
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
 
     resources.each do |r|

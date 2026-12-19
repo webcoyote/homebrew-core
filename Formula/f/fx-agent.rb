@@ -1,8 +1,8 @@
 class FxAgent < Formula
   desc "Tiny, open, embeddable, native coding agent"
   homepage "https://fx.sh"
-  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.19.tar.gz"
-  sha256 "604fc6c61f5d5418243c1623f9ef2d67bc842e0c0b9d372a7954fabe98ef851c"
+  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.21.tar.gz"
+  sha256 "3baa242483d0d72d254450dd7f6ca2be00e7007d54fc5e6102c417763f714344"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/fx.git", branch: "main"
 
@@ -12,12 +12,12 @@ class FxAgent < Formula
   end
 
   bottle do
-    manifest_sha256 "c05856757500c052e6ce69b200315e3b9d87b7cc2a6f1caf57d119c6a7c4a237"
-    sha256                               arm64_golden_gate: "a1348134231240b55608da8eb0f13ccd6ff9cb5a385b3fd8b4b713d0e76100e6"
-    sha256                               arm64_tahoe:       "562de39ec17e1b5dd814824247ee8e2d6c9b9f1c9d014debb41eec91574ae6c9"
-    sha256                               arm64_sequoia:     "e55f34e409722833e478b83bd814e5825f348291dd771a29be63b7fb5f44b7cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9d0902b99dacf33a127a5360f6762d67e2f39666d79602c93bad998a2217824f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "de5d5c6d539d6e1da0d579a17d7f26a508a9e91fc44907e730294c3c7758d5bf"
+    manifest_sha256 "0b7158f12547d349b965e509d19af8d15f4a7e228189f2d8a570483607e5c016"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a35aa7574382ae159a49d9b0cf0fff7cfd3a5ef68964505636b5b724b825ad6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42bf9a93b3a733f3240def19d9e58fedcac8d5ae6882682d86b97ad82be5f4c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18c303a9bb43e7a4c75da30399e55c32438434451069bca76d9d055114e7df94"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "151938fbf34b42c935422fe2e32c912cb57a3aedff19ef5004851b8085bce22d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cbc7d3dff66702cdb3720d5712a89571f7971c9f80dc94136d5989dd4a115e66"
   end
 
   depends_on "zig" => :build

@@ -1,18 +1,18 @@
 class Frei0r < Formula
   desc "Minimalistic plugin API for video effects"
   homepage "https://frei0r.dyne.org/"
-  url "https://github.com/dyne/frei0r/archive/refs/tags/v3.8.0.tar.gz"
-  sha256 "e5b76f9ebe9b087117edcc51583920277f6b9676563838a215a5b8ae82d1d8b0"
+  url "https://github.com/dyne/frei0r/archive/refs/tags/v3.9.1.tar.gz"
+  sha256 "8bc246393b7b59136bc92abf9ead368ee0a964369ef88d99bb95cddfab07ffd1"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "909bc20775c6f6305d054a5e44cf66952d63e99d012d7b2c24194ca5dc4a8755"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2af9fe849fdcd39760453edfcdcbeb7dbc07c135d93b8bd911368ea72ce63868"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0c7e73eae1ce5d62baf8be28ec104d4e985c16425b1e19c519d0afe884d5ea4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "839b284fb1cd658fe014782c808028635ee7d03be95d0fa9e5950425afc947a6"
-    sha256 cellar: :any,                 arm64_linux:       "54f97a42b538d8da09c4b45f59c507c2bccd54133bf51fb84c4cda4e1793b477"
-    sha256 cellar: :any,                 x86_64_linux:      "65896c35fd1c1144e602de4a317a6e5fafd38898894e7f0ed3324b308f8db76d"
+    manifest_sha256 "6c5ced8acf3065b98a00f9f0054e76f9ea110c4f6dfdb12a3ad21d078dd9df0e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "960cf1d5d1bcd39c7c906d5c0f89fd4cd958faef86461be8f24f64f4b914a2cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0550d1148c2214f8b09729059d53cc1f4938a5ca66210de8245b3eac033b08fc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50ef1024efe79a19291be30ce13e23ec1bec3b17b9db6053ba84444320355b96"
+    sha256 cellar: :any,                 arm64_linux:       "560e8cb0b218e88f8f012cea6c711ae602c9f4f33a50dc5e19dd5054b00bf7f4"
+    sha256 cellar: :any,                 x86_64_linux:      "b1a4c3500ea40e473ef1bc6d281b5fa5f49034e25b59f659153fc126c61aba1a"
   end
 
   depends_on "cmake" => :build

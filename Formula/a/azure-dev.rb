@@ -1,18 +1,18 @@
 class AzureDev < Formula
   desc "Developer CLI that provides commands for working with Azure resources"
   homepage "https://aka.ms/azd"
-  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.40.1.tar.gz"
-  sha256 "9235659c0648b7a85b8fd3b67872128973521b6582cd702261ef12c3dc437ad0"
+  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.41.0.tar.gz"
+  sha256 "0d7dc570a65122425be514e92422611c0e6dba81da088ce48f6b5009f665ab76"
   license "MIT"
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a7dac1b73f6e70e8ec5b92d337900dd3fd08d32d2913df253cdd9ab3b9ac686"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9eda85b3245a24907715fe6e96f31d3a384e7ec7caaf38b891aff82817267e35"
-    sha256 cellar: :any,                 x86_64_linux:      "9d9537308a4bb23777a9c8610e2f36cbc8b2df29c6981f85bc5edbaaf4dfd52f"
+    manifest_sha256 "35a42c287751f129fd476769aae0db984f30569df4d8a1ccff82376796899d63"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0c8ae2c6ca888ac7d8a9abef11c6582c332875125dfb3fc8ec856baa815a7ee"
+    sha256 cellar: :any,                 x86_64_linux:      "dd5cea8fc4088d106f60807df70b34de706b0ab2d56583cbb9b66a5d8224e9e7"
   end
 
   depends_on "go" => :build

@@ -1,17 +1,17 @@
 class TodoistCli < Formula
   desc "Official command-line interface for Todoist"
   homepage "https://github.com/todoist/todoist-cli"
-  url "https://registry.npmjs.org/@todoist/cli/-/cli-7.9.6.tgz"
-  sha256 "6e66cf82a0a1a19cc36de2f8c7d7410f21f26158556816aba770f997c934ad5e"
+  url "https://registry.npmjs.org/@todoist/cli/-/cli-7.10.3.tgz"
+  sha256 "d8679ba08b9b4d7a308b03ae8364a7febc45dd2b802c73151a4e0582e98c3d36"
   license "MIT"
 
   bottle do
-    manifest_sha256 "d7f80dcb4613830afdcb74b5de0e7fc85df39c5d2421e4f7d311dac232b49a2c"
-    sha256 cellar: :any,                 arm64_golden_gate: "4bac42bf45aacaaac2a06b1d8cdb90474bbf14cd6e26421045f3b5fde0c0e242"
-    sha256 cellar: :any,                 arm64_tahoe:       "d462e4e0912b54be6ac2e1abacdd83fc979cbde6b52c277d27077749d2c526ec"
-    sha256 cellar: :any,                 arm64_sequoia:     "231bc650d46c7f1171d4ede35aab4d52f70e30fa1981ae5497faa9f024c62219"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5cd52111a47ed40237f038084d05419e38a6e696a03d06ab23cebf76a2b864bd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7961186ea3addf9c2981494735ac196451120cd77494fcbf5d4a8aeef1070fd1"
+    manifest_sha256 "a625ca0d0e332bd6a6091619fc98d36b18cdffb6e7fc18fcf3648b82b8d03d59"
+    sha256 cellar: :any,                 arm64_golden_gate: "622208d6a2bb47e6eb0000049e64f63344b60d77901cfc7dae043da24d04e444"
+    sha256 cellar: :any,                 arm64_tahoe:       "42ea0864294d2bbf44a643b9fb60dd7e136f2c21329192e0c4386dc455a865a9"
+    sha256 cellar: :any,                 arm64_sequoia:     "73c1b8bd96f1fd537ea9b2ee4c40c52c3f14ca1e71d9726d8237acbdb37a28d8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b35d81ba85c7e1dfb08b102a024a804ebdbb114294867242fadd41a99680d7bc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "09720e3a1442a3577c3289986afe15c2b877a8ea6d67f70f858044427b7141d0"
   end
 
   depends_on "rust" => :build
@@ -29,6 +29,8 @@ class TodoistCli < Formula
       end
     end
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -1,17 +1,17 @@
 class FreshEditor < Formula
   desc "Text editor for your terminal: easy, powerful and fast"
   homepage "https://sinelaw.github.io/fresh/"
-  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.10.tar.gz"
-  sha256 "00b3d9e9c46c90585c325d49e15251eb27d75cf21d435abb8b46c99882efb956"
+  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.13.tar.gz"
+  sha256 "a14a1d122f0fafe461ec3946b37629fbe318593c6598b4f7d3dba80aafd3b1cc"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "2462848e97dcb103ad575a776d7a089d9370106b79b88e3eb8a82cd8c375efb5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55d672bf4fa7a404fa4ae3de36379b60006f70a15a14c4b9838c5c6cb70888fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af66767333d2a7b671430dda71ad0cb9e520bfd95f542236d620da228274fbc3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4fdc32304e3ff9bee5d94be61ce3170a9eff0e2ed82a2f6fa87acccc7f72e24"
-    sha256 cellar: :any,                 arm64_linux:       "8929d4f6ee72ae1f4584cfe348a7825d7925d6f0560b4fa4ecf9cd913fbdf674"
-    sha256 cellar: :any,                 x86_64_linux:      "c0981826ae1d960b6f6884a785dc0e5d7b2b34a4aa3257671f1feb5a57907f49"
+    manifest_sha256 "610eaaaecc80e6efa4915ed6935400c0dd4e33917f42a7ba41dcaab713dcbf3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31179129ea7c26cbb59f3ff62899a0ca376148df9fa2a826247c2fd6a88164e2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dae84e2d6f0c22bc38ac2f1071f7e5fca7dd783d0c410f39e7fde16f92b0da99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e87fc806452573d2cf135e607b935d67eb86ac016a10476133c2b6289114d648"
+    sha256 cellar: :any,                 arm64_linux:       "6e9634fdc680af4bd114537918a166547fbb37ae5b5116491dfaa693ebba5c12"
+    sha256 cellar: :any,                 x86_64_linux:      "0473aadb009fe336fe45cadc48e9745199ca0eeb934336131813226186d55ef1"
   end
 
   depends_on "rust" => :build

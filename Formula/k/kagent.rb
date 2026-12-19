@@ -1,18 +1,18 @@
 class Kagent < Formula
   desc "Kubernetes native framework for building AI agents"
   homepage "https://kagent.dev"
-  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "6437c61d79dbec9a83452e34f2cf39a1c88eb6df0d6d591d61a5d5710673bfa6"
+  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "0985e7cc498190763657e2247a44facf6287bc83cb13c4c4e23a460f8100bfcf"
   license "Apache-2.0"
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c0a708addf32ffe286172d3a0e51611453070d21a1c2dbf520a7b87857270027"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aac4a073a4a130f756483b3ee972b60393519b96d5c122d28dd7cf03fc461595"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0b197724451d84f641b96368bbd8a5f307dfe64035ea353d959f7e3b742ba89"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a469152ac63318bf83842df786bba16da7d50769d8d4dad2359cd10c4421708"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2c7b718222a168840150413dd5b3ba2a37bb365bd818161e0e2b027e009515bb"
-    sha256 cellar: :any,                 x86_64_linux:      "698fdfddd6af5eee49fcbd094f71841b64d0c1532c131d0ba80331e487bf95a2"
+    manifest_sha256 "3a3c3a87edbf8532717a2cbf916c2e314eedb984cca620d9a17936cdc52cfe6c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46a3eb7a3558a75c57914f36e64c7b654abef533dc6ccc2a01c3f1c82ef9093c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a72e579d80cd7ba284e5df9542f6c74a499aeac38104933d4cdde49699da4ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e09198ea5080cdf9be3c1d0c27f532c7c025044c8063d745ade8fb3b0a86ab9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "acc7e7a453836b472b559819efd87583b068481f66689d103fe2fb01e2245a10"
+    sha256 cellar: :any,                 x86_64_linux:      "3bd5be0002dc097d3adb69a18d353270753096d9cded4049572883e78dbc1ff7"
   end
 
   depends_on "go" => :build

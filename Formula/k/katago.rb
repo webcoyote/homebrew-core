@@ -3,13 +3,12 @@ class Katago < Formula
   homepage "https://katagotraining.org/"
   # Occasionally check upstream docs in case recommended model/network is changed.
   # Ref: https://github.com/lightvector/KataGo?tab=readme-ov-file#other-questions
-  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.2.tar.gz"
-  sha256 "fefd554bfaf0daa00d97ac3a767c7aef8d303545b135b0fbf8bd6837772f8bf9"
+  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "f3f4529fa70a962805bb4e4de544bc447619ea753dfd142b88dc705387c1090b"
   license all_of: [
     "MIT",
     "CC0-1.0", # g170 resources
   ]
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -18,12 +17,12 @@ class Katago < Formula
   end
 
   bottle do
-    manifest_sha256 "3a23230f10f371055b2d9a18a5dac06c5495635a4a279cb8f0aa60c08c2801e2"
-    sha256 cellar: :any, arm64_golden_gate: "d89cdb99b223b3d4cf26c5984fecacf0142a5cbe20fb62b8dfe16f298584df0d"
-    sha256 cellar: :any, arm64_tahoe:       "72e07d097c976c0d57802a81c6dfda3e3ec6d885397d77666b355da5db6ea2eb"
-    sha256 cellar: :any, arm64_sequoia:     "7ff0aef28c12264c64b8d03f2b0168a7e92a7b5c9e6bd5ee1cc5ea2a54cd865a"
-    sha256 cellar: :any, arm64_linux:       "93e915993f95246bb7284bc2854d2dd27ab6cb8dcd7169bd56100543ab3710c0"
-    sha256 cellar: :any, x86_64_linux:      "e5f740c4830b24298c5b310a87c4536527c0b2239fe131e14b5896ab0e5dbc4e"
+    manifest_sha256 "b797bf8d4fa27af1a6934d67f17f151a02afda12c0b46d7a47bbed606801b807"
+    sha256 cellar: :any, arm64_golden_gate: "b7b0a72fa515871dbcb871f43cf9f6f9311e63705b97fc3c1bf3dae257503987"
+    sha256 cellar: :any, arm64_tahoe:       "8a48b4ffad1e724bdf96d1604a4dfa26aeccf2a47922144fff0bc177220401eb"
+    sha256 cellar: :any, arm64_sequoia:     "74b50b31fa72937e7adad86c03e8cce120d4e9ab2b17c0af0fcc57098a86526b"
+    sha256 cellar: :any, arm64_linux:       "f1649f6b123cb9e4e717efde6c63ff12b5155e2a1b518745ecba160aed69ac97"
+    sha256 cellar: :any, x86_64_linux:      "3934958489c85387cf5c3685855f94e95d645e8b361ab6b910fe3f9534a6b93d"
   end
 
   depends_on "cmake" => :build
